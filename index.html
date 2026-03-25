@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Artemis Shop | Signature Links</title>
+<style>
+  *{box-sizing:border-box;}
+
+  :root{
+    --bg:#e3ebf4;
+    --bg2:#eef3f8;
+    --card:#ffffff;
+    --line:#d3ddea;
+    --text:#2c4057;
+    --muted:#73859a;
+    --deep:#24384f;
+    --deep2:#3b5673;
+    --soft:#f7fafd;
+    --shadow:0 20px 50px rgba(45,63,86,.10);
+    --shadow-soft:0 10px 28px rgba(45,63,86,.06);
+  }
+
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(circle at 12% 14%, rgba(196,210,227,.45), transparent 20%),
+      radial-gradient(circle at 88% 10%, rgba(184,201,220,.35), transparent 18%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+    min-height:100vh;
+    letter-spacing:.15px;
+  }
+
+  .decor{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+  }
+
+  .star, .moon{
+    position:absolute;
+    color:rgba(86,111,143,.34);
+    filter:drop-shadow(0 2px 3px rgba(255,255,255,.28));
+    user-select:none;
+  }
+
+  .star{ font-size:16px; }
+  .moon{ font-size:20px; }
+
+  .s1{ top:44px; left:54px; }
+  .s2{ top:84px; right:70px; }
+  .s3{ top:180px; left:10%; }
+  .s4{ bottom:130px; right:8%; }
+  .s5{ bottom:82px; left:8%; }
+  .m1{ top:56px; right:18%; }
+  .m2{ bottom:160px; left:16%; }
+
+  .wrap{
+    max-width:960px;
+    margin:0 auto;
+    padding:34px 18px 58px;
+    position:relative;
+  }
+
+  .hero{
+    position:relative;
+    overflow:hidden;
+    border-radius:38px;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.97), rgba(248,251,255,.94));
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    padding:44px 24px 28px;
+    text-align:center;
+  }
+
+  .hero:before{
+    content:"";
+    position:absolute;
+    width:260px;height:260px;
+    left:-95px;top:-95px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(220,229,240,.85), rgba(220,229,240,0));
+  }
+
+  .hero:after{
+    content:"";
+    position:absolute;
+    width:280px;height:280px;
+    right:-120px;bottom:-120px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(230,236,244,.95), rgba(230,236,244,0));
+  }
+
+  .eyebrow{
+    display:inline-block;
+    padding:8px 16px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg,#fff,#f4f7fb);
+    color:#7f90a3;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin-bottom:14px;
+    position:relative;
+    z-index:1;
+  }
+
+  h1{
+    margin:0;
+    font-size:38px;
+    color:var(--deep);
+    font-weight:700;
+    letter-spacing:.3px;
+    position:relative;
+    z-index:1;
+  }
+
+  .sub{
+    max-width:620px;
+    margin:14px auto 0;
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.95;
+    position:relative;
+    z-index:1;
+  }
+
+  .shipping{
+    margin:22px auto 0;
+    max-width:480px;
+    padding:14px 18px;
+    border-radius:18px;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg,#f8fbfe,#edf3f9);
+    color:var(--deep2);
+    font-weight:700;
+    font-size:14px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+    position:relative;
+    z-index:1;
+  }
+
+  .line-focus{
+    margin:18px auto 0;
+    max-width:660px;
+    border-radius:24px;
+    padding:20px 18px;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg,#ffffff,#f4f8fc);
+    box-shadow:var(--shadow-soft);
+    position:relative;
+    z-index:1;
+  }
+
+  .line-focus h2{
+    margin:0 0 8px;
+    color:var(--deep);
+    font-size:18px;
+  }
+
+  .line-focus p{
+    margin:0;
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.9;
+  }
+
+  .pills{
+    margin-top:14px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+  }
+
+  .pill{
+    padding:8px 14px;
+    border-radius:999px;
+    background:linear-gradient(180deg,#f9fbff,#edf3f8);
+    border:1px solid var(--line);
+    color:#61758b;
+    font-size:13px;
+    font-weight:600;
+  }
+
+  .cards{
+    margin-top:26px;
+    display:grid;
+    gap:16px;
+    position:relative;
+    z-index:1;
+  }
+
+  .card{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    padding:22px 20px;
+    border-radius:30px;
+    background:linear-gradient(180deg,#ffffff,#fbfdff);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow-soft);
+    backdrop-filter:blur(8px);
+  }
+
+  .card-left{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    text-align:left;
+    min-width:0;
+  }
+
+  .icon{
+    width:62px;height:62px;min-width:62px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:22px;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg,#f8fbff,#e8eff6);
+    color:var(--deep);
+    font-size:27px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+  }
+
+  .txt h3{
+    margin:0 0 6px;
+    color:var(--deep);
+    font-size:20px;
+    font-weight:700;
+  }
+
+  .txt p{
+    margin:0;
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.85;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:196px;
+    padding:15px 24px;
+    border-radius:999px;
+    text-decoration:none;
+    color:#fff;
+    background:linear-gradient(180deg,#546f8d 0%, #31485f 100%);
+    border:1px solid rgba(49,72,95,.55);
+    box-shadow:
+      0 14px 26px rgba(49,72,95,.22),
+      inset 0 1px 0 rgba(255,255,255,.16);
+    font-size:14px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.9px;
+    transition:transform .18s ease, box-shadow .18s ease;
+    white-space:nowrap;
+  }
+
+  .btn:hover{
+    transform:translateY(-2px);
+    box-shadow:
+      0 18px 30px rgba(49,72,95,.26),
+      inset 0 1px 0 rgba(255,255,255,.16);
+  }
+
+  @media (max-width:760px){
+    h1{font-size:32px;}
+    .card{
+      flex-direction:column;
+      align-items:flex-start;
+    }
+    .card-left{width:100%;}
+    .btn{
+      width:100%;
+      min-width:unset;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="decor" aria-hidden="true">
+    <div class="star s1">✦</div>
+    <div class="star s2">✦</div>
+    <div class="star s3">✦</div>
+    <div class="star s4">✦</div>
+    <div class="star s5">✦</div>
+    <div class="moon m1">☾</div>
+    <div class="moon m2">☾</div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">signature link page</div>
+      <h1>Artemis Shop</h1>
+      <p class="sub">
+        歡迎來到 Artemis Shop。從這裡可以快速前往賣場、官方 LINE、Instagram、TikTok 與 LINE 群組，
+        第一時間掌握新品、穿搭分享與活動資訊。
+      </p>
+
+      <div class="shipping">全館消費滿 1500 免運</div>
+
+      <div class="line-focus">
+        <h2>先加入 LINE 群組，最新消息不漏接</h2>
+        <p>
+          限時通知 / 新款先看 / 優惠只在群組。想要更快收到上新與活動資訊，
+          可以直接先加入群組，再到賣場挑選喜歡的款式。
+        </p>
+        <div class="pills">
+          <div class="pill">限時通知</div>
+          <div class="pill">新款先看</div>
+          <div class="pill">優惠只在群組</div>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-left">
+            <div class="icon">💬</div>
+            <div class="txt">
+              <h3>LINE 群組</h3>
+              <p>第一時間收到限時通知、新款搶先看與群組限定優惠。</p>
+            </div>
+          </div>
+          <a class="btn" href="https://line.me/ti/g/hyJEqxpwxa" target="_blank" rel="noopener noreferrer">Join LINE Group</a>
+        </div>
+
+        <div class="card">
+          <div class="card-left">
+            <div class="icon">🛍️</div>
+            <div class="txt">
+              <h3>Online Shop</h3>
+              <p>直接進入賣場選購商品，快速查看你喜歡的款式。</p>
+            </div>
+          </div>
+          <a class="btn" href="https://myship.7-11.com.tw/general/detail/GM2603256390894" target="_blank" rel="noopener noreferrer">Shop Now</a>
+        </div>
+
+        <div class="card">
+          <div class="card-left">
+            <div class="icon">💙</div>
+            <div class="txt">
+              <h3>官方 LINE</h3>
+              <p>私訊詢問商品、下單問題或售後協助，都可以直接聯繫。</p>
+            </div>
+          </div>
+          <a class="btn" href="https://lin.ee/WJGJbcP" target="_blank" rel="noopener noreferrer">Official LINE</a>
+        </div>
+
+        <div class="card">
+          <div class="card-left">
+            <div class="icon">📷</div>
+            <div class="txt">
+              <h3>Instagram</h3>
+              <p>追蹤新品實拍、限時動態、日常穿搭與品牌更新。</p>
+            </div>
+          </div>
+          <a class="btn" href="https://www.instagram.com/artemis.shop__?igsh=ejg2eG11c25zM2lw&utm_source=qr" target="_blank" rel="noopener noreferrer">View Instagram</a>
+        </div>
+
+        <div class="card">
+          <div class="card-left">
+            <div class="icon">🎞️</div>
+            <div class="txt">
+              <h3>TikTok</h3>
+              <p>查看最新穿搭影片、上新預告與日常短影音內容。</p>
+            </div>
+          </div>
+          <a class="btn" href="https://www.tiktok.com/@artemis.1212" target="_blank" rel="noopener noreferrer">View TikTok</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
